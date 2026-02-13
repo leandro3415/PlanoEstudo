@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Marketing Digital — Plano de Estudo Gamificado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #1e3a5f;
+      --azul-claro: #3b82f6;
+      --verde: #059669;
+      --verde-claro: #10b981;
+      --bravo: #b45309;
+      --bravo-claro: #d97706;
+      --fundo: #0f172a;
+      --texto: #e2e8f0;
+      --texto-suave: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, var(--azul) 0%, var(--verde) 50%, var(--bravo) 100%);
+      min-height: 100vh;
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Header gamificado */
+    .header {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 20px;
+      margin-bottom: 2rem;
+      border: 2px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--azul-claro), var(--verde-claro), var(--bravo-claro));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .stat-val.xp { color: var(--azul-claro); }
+    .stat-val.lvl { color: var(--verde-claro); }
+    .stat-val.pts { color: var(--bravo-claro); }
+
+    .stat-label { font-size: 0.8rem; color: var(--texto-suave); }
+
+    /* Barra de progresso global */
+    .progress-global {
+      margin: 1.5rem 0;
+      height: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--azul-claro), var(--verde-claro), var(--bravo-claro));
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    /* Cards das fases */
+    .phase-card {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .phase-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .phase-card.fase1 { border-left: 4px solid var(--azul-claro); }
+    .phase-card.fase2 { border-left: 4px solid var(--verde-claro); }
+    .phase-card.fase3 { border-left: 4px solid var(--bravo-claro); }
+    .phase-card.fase4 { border-left: 4px solid var(--azul-claro); }
+    .phase-card.fase5 { border-left: 4px solid var(--verde-claro); }
+
+    .phase-header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      cursor: pointer;
+      background: linear-gradient(90deg, rgba(30,58,95,0.4), transparent);
+    }
+
+    .phase-card.fase2 .phase-header { background: linear-gradient(90deg, rgba(5,150,105,0.3), transparent); }
+    .phase-card.fase3 .phase-header { background: linear-gradient(90deg, rgba(180,83,9,0.3), transparent); }
+
+    .phase-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .phase-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .fase1 .phase-badge { background: var(--azul-claro); color: white; }
+    .fase2 .phase-badge { background: var(--verde-claro); color: white; }
+    .fase3 .phase-badge { background: var(--bravo-claro); color: white; }
+    .fase4 .phase-badge { background: var(--azul-claro); color: white; }
+    .fase5 .phase-badge { background: var(--verde-claro); color: white; }
+
+    .phase-xp {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+    }
+
+    .phase-content {
+      padding: 0 1.5rem 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .phase-card.open .phase-content {
+      max-height: 5000px;
+    }
+
+    .phase-card .chevron {
+      transition: transform 0.3s;
+    }
+
+    .phase-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Módulos */
+    .module {
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .module-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--verde-claro);
+    }
+
+    /* Checklist gamificado */
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .step-item:last-child { border-bottom: none; }
+
+    .step-check {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--verde-claro);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      background: transparent;
+    }
+
+    .step-check:hover { background: rgba(16,185,129,0.2); }
+
+    .step-check.done {
+      background: var(--verde-claro);
+      border-color: var(--verde-claro);
+    }
+
+    .step-check.done::after {
+      content: '✓';
+      color: white;
+      font-weight: 700;
+    }
+
+    .step-text { flex: 1; }
+
+    .step-text small {
+      display: block;
+      color: var(--texto-suave);
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    .checkpoint {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(90deg, rgba(16,185,129,0.2), transparent);
+      border-radius: 8px;
+      border-left: 4px solid var(--verde-claro);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Tabelas */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    th {
+      background: rgba(30,58,95,0.4);
+      color: var(--azul-claro);
+      font-weight: 600;
+    }
+
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    /* Seções extras */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--bravo-claro);
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+
+    .badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge.azul { background: rgba(59,130,246,0.3); color: #93c5fd; }
+    .badge.verde { background: rgba(16,185,129,0.3); color: #6ee7b7; }
+    .badge.bravo { background: rgba(217,119,6,0.3); color: #fcd34d; }
+
+    ul { margin-left: 1.25rem; margin-top: 0.5rem; }
+
+    .footer-msg {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 16px;
+      font-size: 1.1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-msg span { color: var(--verde-claro); font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .stats-bar { flex-direction: column; }
+      .header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🐕 Marketing Digital & Vendas Online</h1>
+      <p style="color: var(--texto-suave); margin-top: 0.5rem;">Plano de estudo gamificado — Obtenha resultados reais</p>
+
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-val xp" id="totalXP">0</div>
+          <div class="stat-label">XP Total</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val lvl" id="nivel">1</div>
+          <div class="stat-label">Nível</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val pts" id="concluidos">0</div>
+          <div class="stat-label">Concluídos</div>
+        </div>
+      </div>
+
+      <div class="progress-global">
+        <div class="progress-fill" id="progressGlobal" style="width: 0%"></div>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--texto-suave); margin-top: 0.5rem;">Progresso geral do plano</p>
+    </header>
+
+    <!-- FASE 1 -->
+    <div class="phase-card fase1 open" data-phase="1">
+      <div class="phase-header" onclick="togglePhase(1)">
+        <div class="phase-title">
+          <div class="phase-badge">1</div>
+          <div>
+            <strong>FASE 1: Fundamentos</strong>
+            <div class="phase-xp">Semanas 1–2 · ~12–16h · +150 XP</div>
+          </div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="phase-content">
+        <div class="module">
+          <div class="module-title">Módulo 1.1: Mindset de vendas digitais</div>
+          <div class="step-item" data-xp="10">
+            <div class="step-check" onclick="toggleStep(this)"></div>
+            <div class="step-text">Jornada do cliente (1–2h) — Awareness → Consideração → Decisão → Compra<small>Mapear produto que compraram online</small></div>
+          </div>
+          <div class="step-item" data-xp="15">
+            <div class="step-check" onclick="toggleStep(this)"></div>
+            <div class="step-text">Funil de vendas (2–3h) — Topo, Meio, Fundo<small>Desenhar funil + assistir 1 vídeo</small></div>
+          </div>
+          <div class="step-item" data-xp="10">
+            <div class="step-check" onclick="toggleStep(this)"></div>
+            <div class="step-text">Problema × Solução (1–2h)<small>Listar 3 dores + 1 frase de solução cada</small></div>
+          </div>
+          <div class="checkpoint">✓ Checkpoint: Explicar o funil em 2 minutos</div>
+        </div>
+
+        <div class="module">
+          <div class="module-title">Módulo 1.2: Nicho e público-alvo</div>
+          <div class="step-item" data-xp="15">
+            <div class="step-check" onclick="toggleStep(this)"></div>
+            <div class="step-text">Escolha de nicho (2–3h)<small>Tabela: Nicho | Rentável? | Afinidade?</small></div>
+          </div>
+          <div class="step-item" data-xp="20">
+            <div class="step-check" onclick="toggleStep(this)"></div>
+            <div class="step-text">Persona (2–3h)<small>Nome, dores, desejos, onde busca info</small></div>
+          </div>
+          <div class="step-item" data-xp="10">
+            <div class="step-check" onclick="toggleStep(this)"></div>
+            <div class="step-text">Onde o público está (1–2h)<small>5 lugares: grupos, fóruns, redes</small></div>
+          </div>
+          <div class="checkpoint">✓ Checkpoint: Persona validada com alguém do nicho</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase-card fase2" data-phase="2">
+      <div class="phase-header" onclick="togglePhase(2)">
+        <div class="phase-title">
+          <div class="phase-badge">2</div>
+          <div>
+            <strong>FASE 2: Conteúdo que vende</strong>
+            <div class="phase-xp">Semanas 3–6 · ~24–32h · +280 XP</div>
+          </div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="phase-content">
+        <div class="module">
+          <div class="module-title">Módulo 2.1: Copywriting</div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">AIDA (3–4h) — marcar em 3 anúncios + reescrever 1</div></div>
+          <div class="step-item" data-xp="20"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Headlines (3–4h) — 10 variações e teste com familiares</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Gatilhos mentais (3–4h) — identificar em 5 anúncios + criar 1</div></div>
+          <div class="step-item" data-xp="20"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Storytelling (3–4h) — história 150–200 palavras</div></div>
+        </div>
+        <div class="module">
+          <div class="module-title">Módulo 2.2: Conteúdo por etapa do funil</div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Topo de funil — 3 ideias de posts</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Meio de funil — 2 posts (caso de sucesso + comparação)</div></div>
+          <div class="step-item" data-xp="25"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Fundo de funil — página de vendas 300–500 palavras</div></div>
+          <div class="checkpoint">✓ Checkpoint: 1 semana de conteúdo planejada (4 posts)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase-card fase3" data-phase="3">
+      <div class="phase-header" onclick="togglePhase(3)">
+        <div class="phase-title">
+          <div class="phase-badge">3</div>
+          <div>
+            <strong>FASE 3: Canais e tráfego</strong>
+            <div class="phase-xp">Semanas 7–10 · ~24–32h · +260 XP</div>
+          </div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="phase-content">
+        <div class="module">
+          <div class="module-title">Módulo 3.1: Tráfego orgânico</div>
+          <div class="step-item" data-xp="10"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Escolher 1–2 redes + otimizar perfil</div></div>
+          <div class="step-item" data-xp="20"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Primeiro conteúdo + agendar 3 publicações/semana</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">SEO básico — 10 keywords + otimizar 1 página</div></div>
+          <div class="step-item" data-xp="25"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">5 vídeos curtos (Reels/Shorts) em 2 semanas</div></div>
+        </div>
+        <div class="module">
+          <div class="module-title">Módulo 3.2: Tráfego pago</div>
+          <div class="step-item" data-xp="20"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Meta Ads — configurar campanha de teste</div></div>
+          <div class="step-item" data-xp="10"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Google Ads — noções + anotar anúncios do nicho</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Remarketing — Meta Pixel + público personalizado</div></div>
+        </div>
+        <div class="module">
+          <div class="module-title">Módulo 3.3: Email marketing</div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Lead magnet (PDF, checklist ou vídeo)</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Landing page + formulário</div></div>
+          <div class="step-item" data-xp="20"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Sequência de 5 emails + automação</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="phase-card fase4" data-phase="4">
+      <div class="phase-header" onclick="togglePhase(4)">
+        <div class="phase-title">
+          <div class="phase-badge">4</div>
+          <div>
+            <strong>FASE 4: Conversão e vendas</strong>
+            <div class="phase-xp">Semanas 11–14 · ~20–28h · +220 XP</div>
+          </div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="phase-content">
+        <div class="module">
+          <div class="module-title">Módulo 4.1: Funil completo</div>
+          <div class="step-item" data-xp="20"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Landing page de captação</div></div>
+          <div class="step-item" data-xp="30"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Página de vendas (8 seções)</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Checkout + pagamento</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Oferta irresistível (bônus, garantia, urgência)</div></div>
+        </div>
+        <div class="module">
+          <div class="module-title">Módulo 4.2: Otimização (CRO)</div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">KPIs — planilha + CAC/CPL</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">10 objeções + respostas na página</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">3 depoimentos ou social proof</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Teste A/B + 1 melhoria implementada</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FASE 5 -->
+    <div class="phase-card fase5" data-phase="5">
+      <div class="phase-header" onclick="togglePhase(5)">
+        <div class="phase-title">
+          <div class="phase-badge">5</div>
+          <div>
+            <strong>FASE 5: Dados e decisão</strong>
+            <div class="phase-xp">Semanas 15–16 · ~10–14h · +120 XP</div>
+          </div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="phase-content">
+        <div class="module">
+          <div class="module-title">Módulo 5.1: Analytics</div>
+          <div class="step-item" data-xp="25"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Google Analytics 4 + 3 eventos de conversão</div></div>
+          <div class="step-item" data-xp="20"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Meta Pixel + eventos Lead/Purchase</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">Planilha de KPIs (semanal/mensal)</div></div>
+          <div class="step-item" data-xp="15"><div class="step-check" onclick="toggleStep(this)"></div><div class="step-text">ROAS e ROI calculados</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tempo e resultados -->
+    <div class="phase-card fase1" style="margin-top: 2rem;">
+      <div class="phase-header" onclick="togglePhase(6)">
+        <div class="phase-title">
+          <div class="phase-badge">⏱</div>
+          <div>
+            <strong>Tempo e resultados esperados</strong>
+            <div class="phase-xp">Quando ver os primeiros resultados?</div>
+          </div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="phase-content">
+        <div class="badges-row">
+          <span class="badge azul">Tranquilo 4–5h/sem</span>
+          <span class="badge verde">Moderado 8–10h/sem</span>
+          <span class="badge bravo">Intensivo 15–20h/sem</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Resultado</th><th>Prazo</th></tr>
+            <tr><td>Primeiro lead</td><td>2–4 semanas</td></tr>
+            <tr><td>Primeira venda (orgânico)</td><td>6–12 semanas</td></tr>
+            <tr><td>Primeira venda (ads)</td><td>2–4 semanas</td></tr>
+            <tr><td>Resultados consistentes</td><td>3–6 meses</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ferramentas e recursos -->
+    <div class="phase-card fase2" style="margin-top: 1rem;">
+      <div class="phase-header" onclick="togglePhase(7)">
+        <div class="phase-title">
+          <div class="phase-badge">🛠</div>
+          <div><strong>Ferramentas e recursos</strong></div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="phase-content">
+        <p><strong>Gratuitas:</strong> Instagram, TikTok, Mailchimp, Meta Ads, Google Analytics, Canva</p>
+        <p style="margin-top: 0.5rem;"><strong>Cursos:</strong> Google Skillshop, Meta Blueprint, HubSpot Academy</p>
+        <p style="margin-top: 0.5rem;"><strong>YouTube:</strong> Afonso Rodrigues, Gabriel Goffi</p>
+      </div>
+    </div>
+
+    <div class="footer-msg">
+      <span>🐕</span> Bom estudo! O sucesso vem da consistência. Cada checkbox concluído é um passo a mais.
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'planoEstudoGamificado';
+    const XP_PER_LEVEL = 100;
+
+    function loadState() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"done":[],"xp":0}');
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getStepId(el) {
+      const phase = el.closest('.phase-card');
+      const idx = [...phase.querySelectorAll('.step-item')].indexOf(el.closest('.step-item'));
+      return phase.dataset.phase + '-' + idx;
+    }
+
+    function toggleStep(el) {
+      const check = el.classList.contains('step-check') ? el : el.querySelector('.step-check');
+      const stepItem = check.closest('.step-item');
+      const id = getStepId(check);
+      const state = loadState();
+
+      if (state.done.includes(id)) {
+        state.done = state.done.filter(x => x !== id);
+        check.classList.remove('done');
+        const xp = parseInt(stepItem.dataset.xp || 0);
+        state.xp = Math.max(0, state.xp - xp);
+      } else {
+        state.done.push(id);
+        check.classList.add('done');
+        state.xp += parseInt(stepItem.dataset.xp || 0);
+      }
+
+      saveState(state);
+      updateUI();
+    }
+
+    function togglePhase(n) {
+      const card = document.querySelector(`.phase-card[data-phase="${n}"]`);
+      if (!card) return;
+      card.classList.toggle('open');
+    }
+
+    function updateUI() {
+      const state = loadState();
+      const totalSteps = document.querySelectorAll('.step-item').length;
+      const done = state.done.length;
+
+      document.getElementById('totalXP').textContent = state.xp;
+      document.getElementById('concluidos').textContent = done + '/' + totalSteps;
+
+      const nivel = Math.floor(state.xp / XP_PER_LEVEL) + 1;
+      document.getElementById('nivel').textContent = nivel;
+
+      const pct = totalSteps ? Math.round((done / totalSteps) * 100) : 0;
+      document.getElementById('progressGlobal').style.width = pct + '%';
+
+      // Restore checkboxes
+      document.querySelectorAll('.step-item').forEach((item, idx) => {
+        const phase = item.closest('.phase-card');
+        const id = (phase.dataset.phase || '0') + '-' + idx;
+        const check = item.querySelector('.step-check');
+        if (state.done.includes(id)) check.classList.add('done');
+        else check.classList.remove('done');
+      });
+    }
+
+    // Init
+    document.querySelectorAll('.phase-header').forEach((h, i) => {
+      const card = h.closest('.phase-card');
+      if (card && card.dataset.phase && parseInt(card.dataset.phase) > 5) {
+        card.classList.remove('open');
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
